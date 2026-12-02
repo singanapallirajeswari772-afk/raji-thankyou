@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You - Raji</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd1e8, #f7a8d0, #ffe4ef);
+    font-family: Georgia, serif;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.card {
+    background: rgba(255,255,255,0.88);
+    max-width: 420px;
+    width: 100%;
+    padding: 40px 25px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(180,50,110,0.2);
+    border: 2px solid white;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.heart {
+    font-size: 55px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% {transform: scale(1.2);}
+}
+
+h1 {
+    color: #d63384;
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+h2 {
+    color: #e75491;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #755064;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.name {
+    color: #d63384;
+    font-size: 26px;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #d63384;
+    font-size: 14px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="heart">💗</div>
+
+<h1>Thank You!</h1>
+
+<h2>To Everyone Who Made My Day Special 🌸</h2>
+
+<p>
+A big thank you to everyone who wished me on my birthday! ❤️
+<br><br>
+Your lovely wishes, beautiful messages and blessings made my birthday extra special and memorable.
+<br><br>
+I feel truly blessed to have such wonderful people in my life.
+<br><br>
+Thank you for making me feel so loved! 🥹💕
+</p>
+
+<div class="name">With Love, Raji 💗</div>
+
+<div class="footer">
+Made with lots of love and gratitude ✨
+</div>
+
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = ["💗","💕","🌸","❤️","✨"][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (4+Math.random()*4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
